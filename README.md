@@ -77,6 +77,14 @@ mkdir -p output
 (cd dist && zip -r -FS ../output/LUMINA-web.zip .)
 ```
 
+### GitHub Pages で公開する
+
+リポジトリの **Settings → Pages → Build and deployment → Source** で **GitHub Actions** を選びます。非公開リポジトリで Pages を使うには、対応する GitHub プランが必要です。
+
+[CIと公開のワークフロー](.github/workflows/pages.yml)は、`main` と `develop` へのプッシュ、および両ブランチを対象にしたプルリクエストで、整形チェック、単体テスト、型検査、本番ビルドを実行します。`main` へのプッシュで検査が通ると、`dist/` を GitHub Pages に公開します。再公開するときは、Actions の **CI and GitHub Pages** で `main` を指定して手動実行できます。
+
+公開先は [LUMINA の GitHub Pages](https://himadajin.github.io/lumina/) です。公開の進行状況と実際のURLは Actions の **Deploy to GitHub Pages** でも確認できます。
+
 ### 単体 HTML 版を作る
 
 ```sh
