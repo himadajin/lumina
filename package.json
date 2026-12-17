@@ -1,0 +1,40 @@
+{
+  "name": "lumina",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "balance": "node --import tsx tests/balance.ts",
+    "opening": "node --import tsx tests/opening.ts",
+    "recovery": "node --import tsx tests/recovery.ts",
+    "check": "tsc --noEmit && npm test",
+    "browser": "node tests/browser.mjs",
+    "playthrough": "node tests/full-run.mjs",
+    "audio": "node tests/audio.mjs",
+    "engines": "node tests/engines.mjs",
+    "layout": "node tests/layout.mjs",
+    "landscapes": "node tests/landscapes.mjs",
+    "portable": "npm run build && node scripts/portable.mjs",
+    "verify:dist": "node tests/distribution.mjs",
+    "format": "prettier --write src tests scripts index.html vite.config.ts",
+    "format:check": "prettier --check src tests scripts index.html vite.config.ts",
+    "stress": "node tests/stress.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.187.0",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
